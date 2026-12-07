@@ -71,5 +71,3 @@ payload:
   - DOMAIN,mods.factorio.com
   # 驱动
   - DOMAIN-SUFFIX,cd4o.com
-  # nodejs
-  - DOMAIN-SUFFIX,nodejs.org
