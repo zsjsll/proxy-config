@@ -1,9 +1,6 @@
 name: 🔧 Run CLI
 
 on:
-  schedule:
-    # 分 时 日 月 周
-    - cron: "0 3 * * *"
   push:
     branches:
       - clash
