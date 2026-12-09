@@ -6,9 +6,9 @@
 
 项目初始化 `bun i`
 
-构建脚本 `bun run cil`
+构建脚本 `bun run cli`
 
-生成 .d.ts 文件 `bun run yaml2ts`
+生成 .d.ts 文件 `bun run gen-dts`
 
 # 环境变量
 

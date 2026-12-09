@@ -30,6 +30,7 @@ export interface DefaultConfig {
 export interface DNS {
     enable:                    boolean;
     listen:                    string;
+    "cache-algorithm":         string;
     ipv6:                      boolean;
     "use-hosts":               boolean;
     "use-system-hosts":        boolean;
@@ -46,7 +47,8 @@ export interface DNS {
 }
 
 export interface NameserverPolicy {
-    "rule-set:geosite-ads,custom-reject": string[];
+    "rule-set:geosite-ads":   string[];
+    "rule-set:custom-reject": string[];
 }
 
 export interface GlobalAnchor {
@@ -136,12 +138,13 @@ export interface Airport {
 }
 
 export interface Sniffer {
-    enable:              boolean;
-    "force-dns-mapping": boolean;
-    "parse-pure-ip":     boolean;
-    sniff:               Sniff;
-    "force-domain":      string[];
-    "skip-domain":       string[];
+    enable:                 boolean;
+    "override-destination": boolean;
+    "force-dns-mapping":    boolean;
+    "parse-pure-ip":        boolean;
+    sniff:                  Sniff;
+    "force-domain":         string[];
+    "skip-domain":          string[];
 }
 
 export interface Sniff {
@@ -151,8 +154,7 @@ export interface Sniff {
 }
 
 export interface HTTP {
-    ports:                  number[];
-    "override-destination": boolean;
+    ports: Array<number | string>;
 }
 
 export interface Quic {
