@@ -91,7 +91,7 @@ export class Yaml {
 
   delete(nodes: NodeHandle[]) {
     nodes.forEach((node) => {
-      node.parent[node.key] = undefined
+      Reflect.deleteProperty(node.parent, node.key)
     })
   }
 
