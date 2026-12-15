@@ -8,6 +8,13 @@ global-anchor:
     ip: &ip { <<: *default, behavior: ipcidr, format: mrs }
     class: &class { <<: *default, behavior: classical, format: yaml }
 
+ntp:
+  server: ntp1.aliyun.com
+  enable: false
+  port: 123
+  interval: 3600
+  write-to-system: false
+
 # 机场订阅
 proxy-providers:
   airport:
