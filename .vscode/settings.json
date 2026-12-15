@@ -1,6 +1,6 @@
 {
   "yaml.schemas": {
-    "https://github.boki.moe/https://raw.githubusercontent.com/dongchengjie/meta-json-schema/main/schemas/meta-json-schema.json": ["config/**/*.{yaml,yml}"]
+    "https://gh-proxy.org/https://raw.githubusercontent.com/dongchengjie/meta-json-schema/main/schemas/meta-json-schema.json": ["config/**/*.{yaml,yml}"]
   },
 
   "json.schemas": [
