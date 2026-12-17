@@ -35,7 +35,8 @@
     // "typescript": "deno -A"
     "typescript": "bun run",
     "javascript": "bun run"
-  }
+  },
+  "js/ts.tsdk.path": "node_modules\\typescript"
   // "editor.defaultFormatter": "biomejs.biome"
   // "editor.defaultFormatter": "denoland.vscode-deno"
 }
