@@ -1,8 +1,8 @@
 import { stringify } from "yaml"
-import type { Airport } from "./@types/clash-config"
-import { DeployGist } from "./modules/deploy-gist"
-import { parseEnv } from "./modules/env-check"
-import { type AddNode, Yaml } from "./modules/yaml-tools"
+import type { Airport } from "./@types/clash-config.js"
+import { DeployGist } from "./modules/deploy-gist.ts"
+import { parseEnv } from "./modules/env-check.ts"
+import { type AddNode, Yaml } from "./modules/yaml-tools.ts"
 
 const input = "../config/clash.yaml"
 const output = "../dist"

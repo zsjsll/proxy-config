@@ -1,5 +1,5 @@
 import { InputData, jsonInputForTargetLanguage, quicktype } from "quicktype-core"
-import { Yaml } from "./modules/yaml-tools"
+import { Yaml } from "./modules/yaml-tools.ts"
 
 const inputPath = "../config/clash.yaml"
 const outputPath = "./@types/clash-config.d.ts"
