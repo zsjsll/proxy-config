@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs"
 import { Parser } from "expr-eval"
 import * as v from "valibot"
 
@@ -59,10 +60,17 @@ const envSchema = v.object({
 })
 
 export function parseEnv() {
-  return v.parse(envSchema, Bun.env)
+  // loadEnvFile 不会覆盖已存在的变量，因此按优先级从高到低加载：
+  // 系统/命令行变量 > .env.local > .env
+  for (const file of [".env.local", ".env"]) {
+    if (existsSync(file)) process.loadEnvFile(file)
+  }
+  return v.parse(envSchema, process.env)
 }
 
 if (import.meta.main) {
-  const env = v.parse(envSchema, Bun.env)
+  const env = parseEnv()
   console.log("🚀 ~ env:", env)
+
+  console.log()
 }

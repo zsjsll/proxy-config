@@ -1,59 +1,62 @@
+import { readFile, writeFile } from "node:fs/promises"
 import { basename, dirname, extname, resolve } from "node:path"
-import type { BunFile } from "bun"
+import { fileURLToPath } from "node:url"
+import { inspect } from "node:util"
+import { parse, stringify } from "yaml"
 
 export class Yaml {
-  #fileName: string
-  #inputFileRef: BunFile
-  #outputFileRef: BunFile
-  #doc: object | undefined = undefined
+  private _fileName: string
+  inputFilePath: string
+  outputFilePath: string
+  private _doc: object | undefined = undefined
 
   constructor(inputPath: string, outputPath: string) {
     const hasFileName = extname(outputPath).startsWith(".")
-    this.#fileName = hasFileName ? basename(outputPath) : basename(inputPath)
-    this.#inputFileRef = Yaml.getFileRef(inputPath)
-    this.#outputFileRef = hasFileName ? Yaml.getFileRef(outputPath) : Yaml.getFileRef(outputPath, this.#fileName)
+    this._fileName = hasFileName ? basename(outputPath) : basename(inputPath)
+    this.inputFilePath = Yaml.getFilePath(inputPath)
+    this.outputFilePath = hasFileName ? Yaml.getFilePath(outputPath) : Yaml.getFilePath(outputPath, this._fileName)
   }
 
-  static getFileRef(...path: string[]) {
-    const mainDir = dirname(Bun.main)
-    const resolvePath = resolve(mainDir, ...path)
-    return Bun.file(resolvePath)
+  static getFilePath(...path: string[]) {
+
+    const entry = process.argv[1] ? resolve(process.argv[1]) : fileURLToPath(import.meta.url)
+    return resolve(dirname(entry), ...path)
   }
 
   get fileName(): string {
-    return this.#fileName
+    return this._fileName
   }
 
   get doc() {
-    return this.#doc
+    return this._doc
   }
 
   async load(): Promise<Readonly<{ fileName: string; doc: object }>> {
-    this.#doc = Bun.YAML.parse(await this.#inputFileRef.text()) as object
-    return { fileName: this.#fileName, doc: this.#doc }
+    this._doc = parse(await readFile(this.inputFilePath, "utf8")) as object
+    return { fileName: this._fileName, doc: this._doc }
   }
 
   async save(doc?: string, format = true) {
-    const suffix = extname(this.#outputFileRef.name as string).toLowerCase()
+    const suffix = extname(this.outputFilePath).toLowerCase()
     if (doc) {
-      await this.#outputFileRef.write(doc)
+      await writeFile(this.outputFilePath, doc)
     }
     const space = format ? 2 : 0
 
     if (new Set([".yml", ".yaml"]).has(suffix)) {
-      await this.#outputFileRef.write(Bun.YAML.stringify(this.#doc, undefined, space))
+      await writeFile(this.outputFilePath, stringify(this._doc, undefined, space))
     }
-    console.log(`💾 save to: ${[this.#outputFileRef.name]}`)
+    console.log(`💾 save to: ${[this.outputFilePath]}`)
   }
 
   search(paths: string[]) {
-    if (this.#doc === undefined) throw new ReferenceError("❌ The object cannot be read and the load() function has not been run ?")
+    if (this._doc === undefined) throw new ReferenceError("❌ The object cannot be read and the load() function has not been run ?")
     const results: NodeHandle[] = []
 
     let previousResultsLength = results.length
     for (const [pathIndex, pathValue] of paths.entries()) {
       const keys = pathValue.split(".")
-      const queue: Queue[] = [{ key: undefined, level: 0, node: this.#doc, parent: undefined }]
+      const queue: Queue[] = [{ key: undefined, level: 0, node: this._doc, parent: undefined }]
 
       for (const { node, parent, key, level } of queue) {
         if (level === keys.length && parent !== undefined && key !== undefined) {
@@ -79,9 +82,9 @@ export class Yaml {
       const nowResultsLength = results.length
       if (previousResultsLength === nowResultsLength) {
         throw new Error(`❌ No node was found, in params path:
-           ${Bun.inspect(paths)}
-           -> ${Bun.inspect(paths.at(pathIndex))}
-           -> ${Bun.inspect(keys[queue.at(-1)!.level])} 👈
+           ${inspect(paths)}
+           -> ${inspect(paths.at(pathIndex))}
+           -> ${inspect(keys[queue.at(-1)!.level])} 👈
            spell error ?`)
       }
       previousResultsLength = nowResultsLength
@@ -130,7 +133,7 @@ export interface AddNode {
 }
 
 if (import.meta.main) {
-  const a = Yaml.getFileRef("../../config")
+  const a = Yaml.getFilePath("../../config")
   console.log(a)
 
   const yaml = new Yaml("../../config/clash.yaml", "../../dist")

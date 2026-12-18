@@ -1,21 +1,24 @@
 {
   "name": "proxy-config",
   "private": true,
+  "type": "module",
   "scripts": {
-    "check-pkgs": "bunx pkg-doctor",
-    "fmt": "bunx biome format --write --log-level=error",
-    "gen-dts": "bun script/generate-types.ts",
-    "cli": "bun script/cli.ts"
+    "check-pkgs": "nubx pkg-doctor",
+    "fmt": "nubx biome format --write --log-level=error",
+    "gen-dts": "nub script/generate-types.ts",
+    "cli": "nub script/cli.ts"
   },
   "dependencies": {
     "expr-eval": "^2.0.2",
     "is-ci": "^4.1.0",
     "quicktype-core": "^26.0.0",
-    "valibot": "^1.6.0"
+    "valibot": "^1.6.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@types/bun": "^1.4.5"
+    "@nubjs/types": ">=0.4.13 <=0.11.4",
+    "@types/node": "latest"
   },
   "peerDependencies": {
     "typescript": "^7.0.2"

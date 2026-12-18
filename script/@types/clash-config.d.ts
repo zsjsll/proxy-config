@@ -1,5 +1,6 @@
 export interface DefaultConfig {
     "global-anchor":       GlobalAnchor;
+    ntp:                   NTP;
     "proxy-providers":     ProxyProviders;
     "mixed-port":          number;
     "socks-port":          number;
@@ -61,7 +62,7 @@ export interface ProxyGroups {
 }
 
 export interface AutoTest {
-    type:          AutoTestType;
+    type:          string;
     tolerance:     number;
     "include-all": boolean;
     interval:      number;
@@ -69,44 +70,36 @@ export interface AutoTest {
     url:           string;
 }
 
-export enum AutoTestType {
-    Select = "select",
-    URLTest = "url-test",
-}
-
 export interface RuleProviders {
     default: Default;
-    domain:  RuleProvider;
-    ip:      RuleProvider;
-    class:   RuleProvider;
+    domain:  Class;
+    ip:      Class;
+    class:   Class;
 }
 
-export interface RuleProvider {
-    interval: number;
-    type:     RuleProviderType;
+export interface Class {
+    "<<":     Default;
     behavior: Behavior;
     format:   Format;
-    url?:     string;
-}
-
-export enum Behavior {
-    Classical = "classical",
-    Domain = "domain",
-    Ipcidr = "ipcidr",
-}
-
-export enum Format {
-    Mrs = "mrs",
-    YAML = "yaml",
-}
-
-export enum RuleProviderType {
-    HTTP = "http",
 }
 
 export interface Default {
-    type:     RuleProviderType;
+    type:     DefaultType;
     interval: number;
+}
+
+export type DefaultType = "http";
+
+export type Behavior = "classical" | "domain" | "ipcidr";
+
+export type Format = "yaml" | "mrs";
+
+export interface NTP {
+    server:            string;
+    enable:            boolean;
+    port:              number;
+    interval:          number;
+    "write-to-system": boolean;
 }
 
 export interface Profile {
@@ -116,15 +109,14 @@ export interface Profile {
 
 export interface ProxyGroup {
     name:           string;
-    type:           AutoTestType;
+    type?:          ProxyGroupType;
     proxies?:       string[];
     "include-all"?: boolean;
-    url?:           string;
-    timeout?:       number;
-    interval?:      number;
-    tolerance?:     number;
+    "<<"?:          AutoTest;
     hidden?:        boolean;
 }
+
+export type ProxyGroupType = "select";
 
 export interface ProxyProviders {
     airport: Airport;
@@ -132,9 +124,14 @@ export interface ProxyProviders {
 
 export interface Airport {
     url:      string;
-    type:     RuleProviderType;
+    type:     DefaultType;
     interval: number;
     proxy:    string;
+}
+
+export interface RuleProvider {
+    "<<": Class;
+    url:  string;
 }
 
 export interface Sniffer {

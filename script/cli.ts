@@ -1,3 +1,4 @@
+import { stringify } from "yaml"
 import type { Airport } from "./@types/clash-config"
 import { DeployGist } from "./modules/deploy-gist"
 import { parseEnv } from "./modules/env-check"
@@ -41,5 +42,5 @@ if (!env.IS_DEPLOY_TO_GIST) await yaml.save()
 
 if (env.GIST_ID && env.GIST_TOKEN && env.IS_DEPLOY_TO_GIST) {
   const deployGist = new DeployGist(env.GIST_ID, env.GIST_TOKEN)
-  await deployGist.pushToGist(yaml.fileName, Bun.YAML.stringify(yaml.doc, undefined, 2))
+  await deployGist.pushToGist(yaml.fileName, stringify(yaml.doc, undefined, 2))
 }

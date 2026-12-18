@@ -50,6 +50,6 @@ IS_DEPLOY_TO_GIST = false
 
 ## 读取顺序
 
-从左到右, 依次读取, 依次覆盖:
+从左到右, 依次读取, 依次被覆盖:
 
 `.env` -> `.env.local` -> `系统环境变量` ->` 命令行临时变量: KEY=val bun run x`

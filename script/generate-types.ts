@@ -7,6 +7,8 @@ const outputPath = "./@types/clash-config.d.ts"
 const yaml = new Yaml(inputPath, outputPath)
 await yaml.load()
 
+console.log(yaml.inputFilePath)
+
 const input = jsonInputForTargetLanguage("typescript")
 await input.addSource({
   name: "DefaultConfig",
@@ -21,7 +23,7 @@ const result = await quicktype({
   lang: "typescript",
   rendererOptions: { "just-types": true },
 })
+
 await yaml.save(result.lines.join("\n"))
 
-// bun -e "console.log(JSON.stringify(Bun.YAML.parse(await Bun.file('config/clash.yaml').text())))" | bunx quicktype -l ts -o clashconfig.ts -t ClashConfig
-// bun -e "console.log(JSON.stringify(await import(await Bun.resolve('../config/clash.yaml',Bun.main))))"|bunx quicktype -l ts -o ./script/@types/clash-config.ts -t ClashConfig
+// nub -e "const { parse } = await import('yaml'); const { readFile } = await import('node:fs/promises'); console.log(JSON.stringify(parse(await readFile('config/clash.yaml', 'utf8'))))" | nubx quicktype -l ts -o clashconfig.ts -t ClashConfig
