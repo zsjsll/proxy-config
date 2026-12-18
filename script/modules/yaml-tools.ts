@@ -18,7 +18,6 @@ export class Yaml {
   }
 
   static getFilePath(...path: string[]) {
-
     const entry = process.argv[1] ? resolve(process.argv[1]) : fileURLToPath(import.meta.url)
     return resolve(dirname(entry), ...path)
   }
@@ -32,7 +31,8 @@ export class Yaml {
   }
 
   async load(): Promise<Readonly<{ fileName: string; doc: object }>> {
-    this._doc = parse(await readFile(this.inputFilePath, "utf8")) as object
+    this._doc = parse(await readFile(this.inputFilePath, "utf8"), { merge: true, maxAliasCount: -1 }) as object
+    // this._doc = parse(await readFile(this.inputFilePath, "utf8")) as object
     return { fileName: this._fileName, doc: this._doc }
   }
 
