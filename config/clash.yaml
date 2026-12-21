@@ -184,7 +184,7 @@ dns:
 
   # 不要用 fallback ，在解析的时候会同时使用 nameserver 和 fallback ，造成DNS泄露
   nameserver:
-    - https://v.recipes/dns-ecs#🚀%20节点选择&ecs=222.172.200.68/24&ecs-override=true
+    - https://v.recipes/dns-ecs#DIRECT&ecs=222.172.200.68/24&ecs-override=true
     - https://dns.google/dns-query#🚀%20节点选择&ecs=222.172.200.68/24&ecs-override=true
     # - https://v.recipes/dns-query#🚀%20节点选择
     # - https://dns.cloudflare.com/dns-query#🚀%20节点选择
