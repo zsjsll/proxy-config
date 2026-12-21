@@ -4,39 +4,29 @@ import { inspect } from "node:util"
 import { parse, stringify } from "yaml"
 
 export class Yaml {
-  private _fileName: string
-  inputFilePath: string
-  outputFilePath: string
-  private _doc: object | undefined = undefined
+  readonly fileName: string
+  private inputFilePath: string
+  private outputFilePath: string
+  public doc: object | undefined = undefined
 
   constructor(inputPath: string, outputPath: string) {
     const hasFileName = extname(outputPath).startsWith(".")
-    this._fileName = hasFileName ? basename(outputPath) : basename(inputPath)
+    this.fileName = hasFileName ? basename(outputPath) : basename(inputPath)
     this.inputFilePath = Yaml.getFilePath(inputPath)
-    this.outputFilePath = hasFileName ? Yaml.getFilePath(outputPath) : Yaml.getFilePath(outputPath, this._fileName)
+    this.outputFilePath = hasFileName ? Yaml.getFilePath(outputPath) : Yaml.getFilePath(outputPath, this.fileName)
   }
 
   static getFilePath(...path: string[]) {
-    const entry = process.argv[1]
-    if (entry) {
-      return resolve(dirname(entry), ...path)
-    } else {
-      throw new Error("没有入口文件路径!")
+    if (process.argv[1]) {
+      return resolve(dirname(process.argv[1]), ...path)
     }
-  }
-
-  get fileName(): string {
-    return this._fileName
-  }
-
-  get doc() {
-    return this._doc
+    throw new Error("没有入口文件路径!")
   }
 
   async load(): Promise<Readonly<{ fileName: string; doc: object }>> {
-    this._doc = parse(await readFile(this.inputFilePath, "utf8"), { merge: true, maxAliasCount: -1 }) as object
+    this.doc = parse(await readFile(this.inputFilePath, "utf8"), { merge: true, maxAliasCount: -1 }) as object
     // this._doc = parse(await readFile(this.inputFilePath, "utf8")) as object
-    return { fileName: this._fileName, doc: this._doc }
+    return { fileName: this.fileName, doc: this.doc }
   }
 
   async save(doc?: string, format = true) {
@@ -47,19 +37,19 @@ export class Yaml {
     const space = format ? 2 : 0
 
     if (new Set([".yml", ".yaml"]).has(suffix)) {
-      await writeFile(this.outputFilePath, stringify(this._doc, undefined, space))
+      await writeFile(this.outputFilePath, stringify(this.doc, undefined, space))
     }
     console.log(`💾 save to: ${[this.outputFilePath]}`)
   }
 
   search(paths: string[]) {
-    if (this._doc === undefined) throw new ReferenceError("❌ The object cannot be read and the load() function has not been run ?")
+    if (this.doc === undefined) throw new ReferenceError("❌ The object cannot be read and the load() function has not been run ?")
     const results: NodeHandle[] = []
 
     let previousResultsLength = results.length
     for (const [pathIndex, pathValue] of paths.entries()) {
       const keys = pathValue.split(".")
-      const queue: Queue[] = [{ key: undefined, level: 0, node: this._doc, parent: undefined }]
+      const queue: Queue[] = [{ key: undefined, level: 0, node: this.doc, parent: undefined }]
 
       for (const { node, parent, key, level } of queue) {
         if (level === keys.length && parent !== undefined && key !== undefined) {

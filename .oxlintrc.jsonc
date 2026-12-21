@@ -1,34 +1,14 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
 
+  "extends": ["./node_modules/oxc-standard/.oxlintrc.json"],
   "plugins": ["typescript", "unicorn", "oxc"],
   "categories": {
-    "correctness": "warn",
-    "perf": "warn",
-    "suspicious": "warn",
-    "pedantic": "warn",
-    "style": "warn"
-    // "restriction": "warn",
-    // "nursery": "warn"
+    "correctness": "error",
   },
-  "rules": {
-    "no-inline-comments": "off",
-    "prefer-const": "warn",
-    "no-ternary": "off",
-    "id-length": "off",
-    "curly": "off",
-    "max-statements": "off",
-    "no-magic-numbers": "off",
-    "no-continue": "off",
-    "sort-keys": "off",
-    "capitalized-comments": "off",
-    "numeric-separators-style": "off",
-    "sort-imports": "off",
-    "func-style": "off",
-    "no-useless-undefined": "off"
-  },
+  "rules": {},
   "env": {
-    "builtin": true
+    "builtin": true,
   },
-  "ignorePatterns": ["script/@types/clash-config.d.ts"]
+  "ignorePatterns": ["script/@types/clash-config.d.ts"],
 }

@@ -3,40 +3,40 @@
   "vcs": {
     "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": true
+    "useIgnoreFile": true,
   },
 
   "files": {
-    "includes": ["**", "!!**/dist", "!!script/@types/clash-config.d.ts"]
+    "includes": ["**", "!!**/dist", "!!script/@types/clash-config.d.ts"],
   },
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
-    "lineWidth": 160
+    "lineWidth": 160,
   },
   "linter": {
     "enabled": true,
     "rules": {
       "style": {
-        "noNonNullAssertion": "off"
+        "noNonNullAssertion": "off",
       },
       "suspicious": {
-        "noExplicitAny": "off"
-      }
-    }
+        "noExplicitAny": "off",
+      },
+    },
   },
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
-      "semicolons": "asNeeded"
-    }
+      "semicolons": "asNeeded",
+    },
   },
   "assist": {
     "enabled": true,
     "actions": {
       "source": {
-        "organizeImports": "on"
-      }
-    }
-  }
+        "organizeImports": "on",
+      },
+    },
+  },
 }
