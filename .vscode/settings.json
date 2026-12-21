@@ -29,8 +29,8 @@
   "code-runner.executorMap": {
     // "javascript": "deno -A",
     // "typescript": "deno -A"
-    "typescript": "bun run",
-    "javascript": "bun run"
+    "typescript": "nub run",
+    "javascript": "nub run"
   }
 
   // "editor.defaultFormatter": "biomejs.biome"
