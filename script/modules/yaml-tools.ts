@@ -1,6 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises"
 import { basename, dirname, extname, resolve } from "node:path"
-import { fileURLToPath } from "node:url"
 import { inspect } from "node:util"
 import { parse, stringify } from "yaml"
 
@@ -18,8 +17,12 @@ export class Yaml {
   }
 
   static getFilePath(...path: string[]) {
-    const entry = process.argv[1] ? resolve(process.argv[1]) : fileURLToPath(import.meta.url)
-    return resolve(dirname(entry), ...path)
+    const entry = process.argv[1]
+    if (entry) {
+      return resolve(dirname(entry), ...path)
+    } else {
+      throw new Error("没有入口文件路径!")
+    }
   }
 
   get fileName(): string {

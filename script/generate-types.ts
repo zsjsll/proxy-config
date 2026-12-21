@@ -7,8 +7,6 @@ const outputPath = "./@types/clash-config.d.ts"
 const yaml = new Yaml(inputPath, outputPath)
 await yaml.load()
 
-console.log(yaml.inputFilePath)
-
 const input = jsonInputForTargetLanguage("typescript")
 await input.addSource({
   name: "DefaultConfig",
