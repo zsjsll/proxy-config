@@ -71,6 +71,4 @@ export function parseEnv() {
 if (import.meta.main) {
   const env = parseEnv()
   console.log("🚀 ~ env:", env)
-
-  console.log()
 }

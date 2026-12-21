@@ -28,8 +28,6 @@ payload:
   - DOMAIN-SUFFIX,qwe.ccwu.cc
   - DOMAIN-SUFFIX,1l1.ccwu.cc
 
-
-
   - DOMAIN-SUFFIX,cloudflare.com
   - DOMAIN-SUFFIX,cloudflare-dns.com
   - DOMAIN-SUFFIX,nip.lfree.org
