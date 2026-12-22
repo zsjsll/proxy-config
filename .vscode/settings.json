@@ -22,10 +22,6 @@
 
   "github-actions.workflows.pinned.workflows": [],
 
-  "[yaml]": {
-    "prettier.printWidth": 200
-  },
-
   "code-runner.executorMap": {
     // "javascript": "deno -A",
     // "typescript": "deno -A"
