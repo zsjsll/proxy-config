@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "check-pkgs": "bunx pkg-doctor",
-    "fmt": "bunx biome format --write --log-level=error",
+    "bfmt": "bunx biome format --write --log-level=error",
     "gen-dts": "bun script/generate-types.ts",
     "cli": "bun script/cli.ts"
   },
@@ -14,10 +14,9 @@
     "valibot": "^1.6.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
-    "@types/bun": "^1.4.5"
+    "@types/bun": "^1.5.0"
   },
   "peerDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }

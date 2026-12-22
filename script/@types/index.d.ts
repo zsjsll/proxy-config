@@ -1,9 +1,7 @@
 import type { Airport } from "./clash-config"
 
 declare module "./clash-config.d.ts" {
-  interface ProxyProviders {
-    [x: string]: Airport
-  }
+  type ProxyProviders = Record<string, Airport>
 }
 
 declare global {

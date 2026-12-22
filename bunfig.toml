@@ -1,3 +1,21 @@
 [install]
 linker = "isolated"
 registry = "https://registry.npmmirror.com/"
+
+[lint]
+# typeAware = true   # also run the rules that need types
+ignorePatterns = ["script/@types/clash-config.d.ts"]
+
+[lint.rules]
+# "no-console" = "warn"
+# "eqeqeq" = ["error", "smart"]
+"@typescript-eslint/no-explicit-any" = "off"
+
+[fmt]
+printWidth = 160
+semi = false
+ignorePatterns = ["script/@types/clash-config.d.ts"]
+
+[[fmt.overrides]]
+files = ["*.yaml", "*.yml"]
+options = { printWidth = 300 }
