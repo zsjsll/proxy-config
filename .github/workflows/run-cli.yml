@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         shell: sh
         run: |
-          nub install --frozen-lockfile
+          nub ci
 
       - name: Run CLI
         shell: sh
