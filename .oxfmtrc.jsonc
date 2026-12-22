@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
 
-  "ignorePatterns": ["script/@types/clash-config.d.ts"],
+  "ignorePatterns": ["script/@types/clash-config.d.ts", "dist/**"],
   "semi": false,
   "trailingComma": "all",
   "tabWidth": 2,

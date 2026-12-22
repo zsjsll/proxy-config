@@ -9,5 +9,5 @@
   "env": {
     "builtin": true,
   },
-  "ignorePatterns": ["script/@types/clash-config.d.ts"],
+  "ignorePatterns": ["script/@types/clash-config.d.ts", "dist/**"],
 }
