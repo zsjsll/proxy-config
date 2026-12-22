@@ -23,7 +23,9 @@ export class DeployGist {
         const errorData = await response.json()
         throw new Error(`❌ GitHub API Error: ${response.status} ${response.statusText}\n${JSON.stringify(errorData, undefined, 2)}`)
       }
-      const result = (await response.json()) as any
+      const result = (await response.json()) as unknown as {
+        [K in "html_url" | "updated_at"]: string
+      }
       console.log("✅ Update successful!")
       if (!isCI) {
         console.log(`🔗 Gist URL: ${result.html_url}`)
