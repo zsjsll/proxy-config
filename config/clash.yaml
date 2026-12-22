@@ -249,7 +249,6 @@ rules:
   - RULE-SET,geoip-cn,🏠 国内FB
   - MATCH,🐟 漏网之鱼
 
-# prettier-ignore
 rule-providers:
   geosite-fakeip_filter: { <<: *domain, url: "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs" }
   geosite-private: { <<: *domain, url: "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/private.mrs" }

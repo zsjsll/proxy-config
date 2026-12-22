@@ -16,13 +16,11 @@
 
   "files.exclude": {},
 
-  "editor.defaultFormatter": "ldystudio.bun-lint-format",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.codeActionsOnSave": { "source.fixAll.biome": "explicit" },
 
   "github-actions.workflows.pinned.workflows": [],
-  "[github-actions-workflow]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
+
   "code-runner.executorMap": {
     // "javascript": "deno -A",
     // "typescript": "deno -A"

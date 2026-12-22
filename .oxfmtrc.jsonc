@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["script/@types/clash-config.d.ts"],
+  "semi": false,
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "printWidth": 160,
+  "overrides": [{ "files": ["config/**/*.{yaml,yml}"], "options": { "printWidth": 240 } }],
+}
