@@ -39,7 +39,7 @@ tcp-concurrent: true # 启用 TCP 并发连接，将会使用 dns 解析出的�
 # interface-name: enp6s18
 # routing-mark: 6666 # 标记出内核的流量
 log-level: silent
-find-process-mode: "off"
+find-process-mode: strict
 disable-keep-alive: false #在 Android 强制为 true, 关闭心跳包的发送，减少耗电
 keep-alive-idle: 600
 keep-alive-interval: 30
