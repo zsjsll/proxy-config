@@ -136,5 +136,5 @@ if (import.meta.main) {
   const yaml = new Yaml("../../config/clash.yaml", "../../dist")
   await yaml.load()
 
-  yaml.save()
+  await yaml.save()
 }
