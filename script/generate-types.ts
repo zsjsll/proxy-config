@@ -5,12 +5,12 @@ const inputPath = "../config/clash.yaml"
 const outputPath = "./@types/clash-config.d.ts"
 
 const yaml = new Yaml(inputPath, outputPath)
-await yaml.load()
+const doc = await yaml.load()
 
 const input = jsonInputForTargetLanguage("typescript")
 await input.addSource({
   name: "DefaultConfig",
-  samples: [JSON.stringify(yaml.doc)],
+  samples: [JSON.stringify(doc)],
 })
 
 const inputData = new InputData()

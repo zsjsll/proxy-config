@@ -7,7 +7,7 @@ export class Yaml {
   readonly fileName: string
   private inputFilePath: string
   private outputFilePath: string
-  public doc: object | undefined = undefined
+  private doc: object | undefined = undefined
 
   constructor(inputPath: string, outputPath: string) {
     const hasFileName = extname(outputPath).startsWith(".")
@@ -23,10 +23,9 @@ export class Yaml {
     throw new Error("没有入口文件路径!")
   }
 
-  async load(): Promise<Readonly<{ fileName: string; doc: object }>> {
+  async load(): Promise<Readonly<object>> {
     this.doc = parse(await readFile(this.inputFilePath, "utf8"), { merge: true, maxAliasCount: -1 }) as object
-    // this._doc = parse(await readFile(this.inputFilePath, "utf8")) as object
-    return { fileName: this.fileName, doc: this.doc }
+    return this.doc
   }
 
   async save(doc?: string, format = true) {
