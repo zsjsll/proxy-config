@@ -1,12 +1,12 @@
 import isCI from "is-ci"
 
 export class DeployGist {
-  readonly #gistUrl: URL
-  #headers: Bun.HeadersInit
+  private readonly gistUrl: URL
+  private headers: Bun.HeadersInit
 
   constructor(gistId: string, gistToken: string) {
-    this.#gistUrl = new URL(gistId, "https://api.github.com/gists/")
-    this.#headers = {
+    this.gistUrl = new URL(gistId, "https://api.github.com/gists/")
+    this.headers = {
       Authorization: `Bearer ${gistToken}`,
       Accept: "application/vnd.github+json",
       "Content-Type": "application/json",
@@ -16,9 +16,9 @@ export class DeployGist {
   async pushToGist(fileName: string, fileContent: string) {
     const body = { files: { [fileName]: { content: fileContent } } }
 
-    const payload: RequestInit = { method: "PATCH", headers: this.#headers, body: JSON.stringify(body) }
+    const payload: RequestInit = { method: "PATCH", headers: this.headers, body: JSON.stringify(body) }
     try {
-      const response = await Bun.fetch(this.#gistUrl, payload)
+      const response = await Bun.fetch(this.gistUrl, payload)
       if (!response.ok) {
         const errorData = await response.json()
         throw new Error(`❌ GitHub API Error: ${response.status} ${response.statusText}\n${JSON.stringify(errorData, undefined, 2)}`)

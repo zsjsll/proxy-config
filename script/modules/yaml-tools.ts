@@ -2,16 +2,16 @@ import { basename, dirname, extname, resolve } from "node:path"
 import type { BunFile } from "bun"
 
 export class Yaml {
-  #fileName: string
-  #inputFileRef: BunFile
-  #outputFileRef: BunFile
-  #doc: object | undefined = undefined
+  readonly fileName: string
+  private inputFileRef: BunFile
+  private outputFileRef: BunFile
+  private doc: object | undefined = undefined
 
   constructor(inputPath: string, outputPath: string) {
     const hasFileName = extname(outputPath).startsWith(".")
-    this.#fileName = hasFileName ? basename(outputPath) : basename(inputPath)
-    this.#inputFileRef = Yaml.getFileRef(inputPath)
-    this.#outputFileRef = hasFileName ? Yaml.getFileRef(outputPath) : Yaml.getFileRef(outputPath, this.#fileName)
+    this.fileName = hasFileName ? basename(outputPath) : basename(inputPath)
+    this.inputFileRef = Yaml.getFileRef(inputPath)
+    this.outputFileRef = hasFileName ? Yaml.getFileRef(outputPath) : Yaml.getFileRef(outputPath, this.fileName)
   }
 
   static getFileRef(...path: string[]) {
@@ -20,40 +20,32 @@ export class Yaml {
     return Bun.file(resolvePath)
   }
 
-  get fileName(): string {
-    return this.#fileName
-  }
-
-  get doc() {
-    return this.#doc
-  }
-
-  async load(): Promise<Readonly<{ fileName: string; doc: object }>> {
-    this.#doc = Bun.YAML.parse(await this.#inputFileRef.text()) as object
-    return { fileName: this.#fileName, doc: this.#doc }
+  async load(): Promise<Readonly<object>> {
+    this.doc = Bun.YAML.parse(await this.inputFileRef.text()) as object
+    return this.doc
   }
 
   async save(doc?: string, format = true) {
-    const suffix = extname(this.#outputFileRef.name as string).toLowerCase()
+    const suffix = extname(this.outputFileRef.name as string).toLowerCase()
     if (doc) {
-      await this.#outputFileRef.write(doc)
+      await this.outputFileRef.write(doc)
     }
     const space = format ? 2 : 0
 
     if (new Set([".yml", ".yaml"]).has(suffix)) {
-      await this.#outputFileRef.write(Bun.YAML.stringify(this.#doc, undefined, space))
+      await this.outputFileRef.write(Bun.YAML.stringify(this.doc, undefined, space))
     }
-    console.log(`💾 save to: ${[this.#outputFileRef.name]}`)
+    console.log(`💾 save to: ${[this.outputFileRef.name]}`)
   }
 
   search(paths: string[]) {
-    if (this.#doc === undefined) throw new ReferenceError("❌ The object cannot be read and the load() function has not been run ?")
+    if (this.doc === undefined) throw new ReferenceError("❌ The object cannot be read and the load() function has not been run ?")
     const results: NodeHandle[] = []
 
     let previousResultsLength = results.length
     for (const [pathIndex, pathValue] of paths.entries()) {
       const keys = pathValue.split(".")
-      const queue: Queue[] = [{ key: undefined, level: 0, node: this.#doc, parent: undefined }]
+      const queue: Queue[] = [{ key: undefined, level: 0, node: this.doc, parent: undefined }]
 
       for (const { node, parent, key, level } of queue) {
         if (level === keys.length && parent !== undefined && key !== undefined) {
