@@ -20,14 +20,7 @@
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.codeActionsOnSave": { "source.fixAll.oxc": "explicit" },
 
-  "github-actions.workflows.pinned.workflows": [],
-
-  "code-runner.executorMap": {
-    // "javascript": "deno -A",
-    // "typescript": "deno -A"
-    "typescript": "nub run",
-    "javascript": "nub run"
-  }
+  "github-actions.workflows.pinned.workflows": []
 
   // "editor.defaultFormatter": "biomejs.biome"
   // "editor.defaultFormatter": "denoland.vscode-deno"
