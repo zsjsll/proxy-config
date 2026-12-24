@@ -31,10 +31,11 @@ jobs:
         shell: sh
         run: |
           nub pm shim
+          source /home/runner/.bashrc
+          pnpm ci
 
 
       - name: Run CLI
         shell: sh
         run: |
-          pnpm ci
           pnpm run cli
