@@ -30,6 +30,7 @@ jobs:
       - name: Install dependencies
         shell: sh
         run: |
+          nub pm shim
           pnpm ci
 
       - name: Run CLI
