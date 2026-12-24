@@ -31,9 +31,10 @@ jobs:
         shell: sh
         run: |
           nub pm shim
-          pnpm ci
+
 
       - name: Run CLI
         shell: sh
         run: |
+          pnpm ci
           pnpm run cli
