@@ -27,8 +27,8 @@ jobs:
 
       - name: Setup nub
         uses: nubjs/setup-nub@v0
-        with:
-          shim: true
+        # with:
+        #   shim: true
           # node-version: 26
 
       - name: Install dependencies
