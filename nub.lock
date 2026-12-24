@@ -28,16 +28,16 @@ importers:
         version: 2.9.1
     devDependencies:
       '@nubjs/types':
-        specifier: 0.11.8
+        specifier: ^0.11.8
         version: 0.11.8(@types/node@26.6.12)
       '@types/node':
-        specifier: 26.6.12
+        specifier: ^26.6.12
         version: 26.6.12
       oxfmt:
-        specifier: 0.84.0
+        specifier: ^0.84.0
         version: 0.84.0
       oxlint:
-        specifier: 1.99.0
+        specifier: ^1.99.0
         version: 1.99.0
 
 packages:
