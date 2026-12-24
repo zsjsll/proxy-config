@@ -26,14 +26,12 @@ jobs:
         uses: nubjs/setup-nub@v0
         with:
           node-version: 26
+          shim: true
 
       - name: Install dependencies
         shell: sh
         run: |
-          nub pm shim
-          source /home/runner/.bashrc
           pnpm ci
-
 
       - name: Run CLI
         shell: sh
