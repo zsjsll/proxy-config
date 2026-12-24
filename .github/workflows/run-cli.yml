@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - clash
+    paths:
+      - config/**
+      - script/**
 
   workflow_dispatch:
 
