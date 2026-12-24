@@ -28,8 +28,8 @@ importers:
         version: 2.9.1
     devDependencies:
       '@nubjs/types':
-        specifier: 0.11.7
-        version: 0.11.7(@types/node@26.6.12)
+        specifier: 0.11.8
+        version: 0.11.8(@types/node@26.6.12)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -45,8 +45,8 @@ packages:
   '@glideapps/ts-necessities@2.2.3':
     resolution: {integrity: sha512-gXi0awOZLHk3TbW55GZLCPP6O+y/b5X1pBXKBVckFONSwF1z1E5ND2BGJsghQFah+pW7pkkyFb2VhUQI2qhL5w==}
 
-  '@nubjs/types@0.11.7':
-    resolution: {integrity: sha512-A1nlXWs9VkOOz82+ezIt3zbxLBBf0ghLb4VX2kIi60fUju4suzMdcMWCflHvQsMB6EjET/KYnMqrRtTi3lD9dw==}
+  '@nubjs/types@0.11.8':
+    resolution: {integrity: sha512-+HMbp9LT4LeCrOPEvz9FE88SswTtgFiGBe22WP7+tXiR2Uq7WxqeOTGo89irGFusgFrAA5vA/o4A8zSYNNYTjg==}
     peerDependencies:
       '@types/node': '>=25'
 
@@ -574,7 +574,7 @@ snapshots:
 
   '@glideapps/ts-necessities@2.2.3': {}
 
-  '@nubjs/types@0.11.7(@types/node@26.6.12)':
+  '@nubjs/types@0.11.8(@types/node@26.6.12)':
     dependencies:
       '@types/node': 26.6.12
 
